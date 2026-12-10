@@ -75,13 +75,13 @@ export default function Page() {
     shouldReduceMotion ? { initial: false } : motionProps(delay);
 
   return (
-    <main>
+    <main id="top">
       <div className="light" />
       <div className="noise" />
       <div className="orb" />
 
       <nav className="nav" aria-label="Primary navigation">
-        <a href="#" className="logo" aria-label="Ouroboros home">
+        <a href="#top" className="logo" aria-label="Ouroboros home">
           OUROBOROS
         </a>
         <div className="navlinks">
@@ -93,45 +93,41 @@ export default function Page() {
 
       <section className="hero">
         <div>
-          <motion.p className="kicker reveal" {...fade(0)}>
+          <motion.p className="kicker" {...fade(0)}>
             Renewal / Discipline / Return
           </motion.p>
-          <motion.h1 className="reveal" {...fade(0.08)}>
+          <motion.h1 {...fade(0.08)}>
             Every End
             <br />
             Is A New
             <br />
             Beginning
           </motion.h1>
-          <motion.p className="hero-copy reveal" {...fade(0.16)}>
+          <motion.p className="hero-copy" {...fade(0.16)}>
             Ouroboros is the discipline of returning to yourself - shedding what
             has expired, absorbing the lesson, and entering the next cycle with
             sharper intent.
           </motion.p>
-          <motion.div className="actions reveal" {...fade(0.24)}>
-            <motion.a className="btn primary" href="#symbol" whileHover={shouldReduceMotion ? undefined : { y: -2 }}>
+          <motion.div className="actions" {...fade(0.24)}>
+            <a className="btn primary" href="#cycle">
               Enter the cycle
-            </motion.a>
-            <motion.a className="btn" href="#manifesto" whileHover={shouldReduceMotion ? undefined : { y: -2 }}>
+            </a>
+            <a className="btn" href="#manifesto">
               Read manifesto
-            </motion.a>
+            </a>
           </motion.div>
         </div>
 
-        <motion.div className="visual reveal" {...fade(0.18)}>
+        <motion.div className="visual" {...fade(0.18)}>
           <div className="ring" />
           <div className="ring2" />
           <OuroborosMark className="symbol-svg" />
-          <motion.div
-            className="image-card"
-            whileHover={shouldReduceMotion ? undefined : { rotateY: 2.5, rotateX: -2.5, y: -6 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="image-card">
             <img
               src="/ouroboros-hero.png"
               alt="Monochrome figure framed by an Ouroboros symbol"
             />
-          </motion.div>
+          </div>
         </motion.div>
       </section>
 
@@ -144,7 +140,7 @@ export default function Page() {
       </div>
 
       <section className="section two" id="symbol">
-        <motion.div className="reveal" {...fade(0)}>
+        <motion.div {...fade(0)}>
           <p className="kicker">The Symbol</p>
           <h2>The serpent closes the circle.</h2>
         </motion.div>
@@ -152,7 +148,7 @@ export default function Page() {
         <div className="cards">
           {cards.map((card, index) => (
             <motion.div
-              className="card reveal"
+              className="card"
               key={card}
               {...fade(index * 0.05)}
             >
@@ -165,11 +161,11 @@ export default function Page() {
 
       <section className="section" id="cycle">
         <div className="two">
-          <motion.div className="reveal" {...fade(0)}>
+          <motion.div {...fade(0)}>
             <p className="kicker">The Cycle</p>
             <h2>Destroy. Digest. Design. Return.</h2>
           </motion.div>
-          <motion.p className="copy reveal" {...fade(0.08)}>
+          <motion.p className="copy" {...fade(0.08)}>
             The Ouroboros is not passive. It is an active symbol of
             self-renewal. The old version must be consumed before the new one
             can be built. In identity, craft, business, and personal
@@ -181,7 +177,7 @@ export default function Page() {
         <div className="grid">
           {cycle.map(([title, body], index) => (
             <motion.article
-              className="tile reveal"
+              className="tile"
               key={title}
               {...fade(index * 0.035)}
             >
@@ -196,7 +192,7 @@ export default function Page() {
       </section>
 
       <section className="section final" id="manifesto">
-        <motion.div className="final-inner reveal" {...fade(0)}>
+        <motion.div className="final-inner" {...fade(0)}>
           <div className="symbol-wrap">
             <OuroborosMark />
           </div>
@@ -219,7 +215,7 @@ export default function Page() {
           --bg: #030303;
           --ink: #f4f1ea;
           --muted: #a39d91;
-          --soft: #696158;
+          --soft: #a39d91;
           --line: rgba(244, 241, 234, 0.14);
           --panel: rgba(255, 255, 255, 0.04);
         }
@@ -249,6 +245,17 @@ export default function Page() {
         a {
           color: inherit;
           text-decoration: none;
+        }
+
+        a:focus-visible {
+          outline: 2px solid var(--ink);
+          outline-offset: 4px;
+        }
+
+        #symbol,
+        #cycle,
+        #manifesto {
+          scroll-margin-top: 78px;
         }
 
         .noise {
@@ -316,10 +323,14 @@ export default function Page() {
         }
 
         .navlinks a {
-          transition: color 0.25s ease;
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
+          transition: color 150ms ease-out;
         }
 
-        .navlinks a:hover {
+        .navlinks a:hover,
+        .navlinks a:focus-visible {
           color: var(--ink);
         }
 
@@ -346,22 +357,24 @@ export default function Page() {
         }
 
         h1 {
-          font-size: clamp(64px, 11vw, 174px);
+          font-size: clamp(64px, 8.7vw, 154px);
           line-height: 0.86;
           margin: 0;
         }
 
         h2 {
-          font-size: clamp(44px, 7vw, 108px);
+          font-size: clamp(44px, 6.2vw, 96px);
+          text-wrap: balance;
           line-height: 0.94;
           margin: 0;
         }
 
         .hero-copy {
-          max-width: 660px;
+          max-width: 52ch;
           color: var(--muted);
           font-size: clamp(16px, 2vw, 21px);
-          line-height: 1.76;
+          line-height: 1.6;
+          text-wrap: pretty;
           margin: 34px 0 0;
         }
 
@@ -373,34 +386,29 @@ export default function Page() {
         }
 
         .btn {
-          position: relative;
-          overflow: hidden;
-          border: 1px solid var(--line);
-          padding: 15px 21px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 44px;
+          border: 1px solid rgba(244, 241, 234, 0.4);
+          padding: 12px 18px;
           text-transform: uppercase;
-          letter-spacing: 0.22em;
-          font-size: 11px;
-          transition:
-            transform 0.25s ease,
-            border-color 0.25s ease;
-        }
-
-        .btn::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
-          transform: translateX(-130%);
-          transition: transform 0.62s ease;
+          letter-spacing: 0.12em;
+          font-size: 12px;
+          transition: background-color 150ms ease-out, border-color 150ms ease-out;
         }
 
         .btn:hover {
-          transform: translateY(-2px);
-          border-color: rgba(244, 241, 234, 0.42);
+          background-color: var(--panel);
+          border-color: var(--ink);
         }
 
-        .btn:hover::before {
-          transform: translateX(130%);
+        .btn.primary:hover {
+          background-color: #ddd7cb;
+        }
+
+        .btn:active {
+          transform: scale(0.97);
         }
 
         .btn.primary {
@@ -413,7 +421,6 @@ export default function Page() {
           min-height: 660px;
           display: grid;
           place-items: center;
-          perspective: 1200px;
         }
 
         .ring {
@@ -527,16 +534,6 @@ export default function Page() {
           background: var(--panel);
           padding: clamp(22px, 3vw, 34px);
           backdrop-filter: blur(14px);
-          transition:
-            transform 0.35s ease,
-            background 0.35s ease,
-            border-color 0.35s ease;
-        }
-
-        .card:hover {
-          transform: translateY(-4px);
-          background: rgba(255, 255, 255, 0.06);
-          border-color: rgba(244, 241, 234, 0.3);
         }
 
         .card span,
@@ -574,14 +571,6 @@ export default function Page() {
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          transition:
-            background 0.3s ease,
-            transform 0.3s ease;
-        }
-
-        .tile:hover {
-          background: rgba(18, 18, 18, 0.98);
-          transform: translateY(-3px);
         }
 
         .tile h3 {
@@ -639,20 +628,11 @@ export default function Page() {
           gap: 16px;
         }
 
-        .reveal {
-          opacity: 1;
-          transform: translateY(0);
-          transition:
-            opacity 0.95s ease,
-            transform 0.95s cubic-bezier(0.2, 0.75, 0.2, 1);
-        }
-
-        .reveal.show {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
         @media (prefers-reduced-motion: reduce) {
+          .btn:active {
+            transform: none;
+          }
+
           *,
           *::before,
           *::after {
@@ -664,10 +644,6 @@ export default function Page() {
         }
 
         @media (max-width: 900px) {
-          .navlinks {
-            display: none;
-          }
-
           .hero,
           .two,
           .grid {
@@ -688,6 +664,30 @@ export default function Page() {
         }
 
         @media (max-width: 560px) {
+          .nav {
+            display: grid;
+            justify-content: start;
+            align-content: start;
+            gap: 0;
+            padding-inline: 18px;
+            background: rgba(3, 3, 3, 0.93);
+          }
+
+          .logo {
+            display: inline-flex;
+            width: fit-content;
+            align-items: center;
+            min-height: 34px;
+          }
+
+          .navlinks {
+            gap: clamp(14px, 5vw, 26px);
+          }
+
+          .navlinks a {
+            letter-spacing: 0.12em;
+          }
+
           .hero {
             padding-inline: 18px;
           }
@@ -697,11 +697,11 @@ export default function Page() {
           }
 
           .visual {
-            min-height: 430px;
+            min-height: 0;
           }
 
           .image-card {
-            width: min(360px, 88vw);
+            width: min(360px, 100%);
           }
         }
       `}</style>
