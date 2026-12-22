@@ -1,16 +1,9 @@
-# Ouroboros Landing
+# Ouroboros
 
-## Run
+The production site for https://ouroboros.co.za lives in `public/`. Serve this directory with a static HTTP server, for example `python -m http.server 8000 --directory public`.
 
-```bash
-npm install
-npm run dev
-```
+Vercel uses the repository root and serves `public/` without a build. The older Next.js sources remain in `app/` for reference. The npm scripts run that older version.
 
-## Deploy to Vercel
+Keep the animation segments, scrub previews, fallback video, posters, gold emblem and audio together with index.html. The scroll player interpolates 60 FPS footage on high refresh rate displays.
 
-1. Push to GitHub.
-2. Import the repository into Vercel.
-3. Click Deploy.
-
-Vercel should detect this as a Next.js app automatically.
+To test, open `/?audit=scroll` or `/?audit=wheel` and run the benchmark. Check music playback with the sound button on a real phone.
