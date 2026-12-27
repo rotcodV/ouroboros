@@ -569,7 +569,22 @@ header .brand,footer .brand{gap:9px;color:var(--ink);white-space:nowrap}
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .word-light{transition:color .36s ease-out,text-shadow .36s ease-out}
- .word-light:hover{transition-duration:.09s}
+  .word-light:hover{transition-duration:.09s}
+  /* A narrow band of reflected light travels through the letterforms. */
+  @supports (background-clip:text) and (-webkit-text-fill-color:transparent){
+   @media (forced-colors:none){
+    .word-light:hover{
+     background-image:linear-gradient(106deg,currentColor 35%,#eed19c 44%,#fff8df 50%,#eed19c 56%,currentColor 65%);
+     background-size:320% 100%;
+     background-clip:text;
+     -webkit-text-fill-color:transparent;
+     animation:stone-glint .54s cubic-bezier(.22,.48,.32,1) both;
+    }
+    .word-light.from-right:hover{animation-direction:reverse;animation-timing-function:cubic-bezier(.68,0,.78,.52)}
+    .word-light:hover::selection{background:#deccab;-webkit-text-fill-color:#17130e;text-shadow:none}
+   }
+  }
+  @keyframes stone-glint{from{background-position:100% 50%}to{background-position:0% 50%}}
 }
 .story-copy .coda,.signature em{color:var(--gold);font:italic clamp(22px,2vw,34px)/1.3 var(--serif)}
 @media(min-width:761px) and (min-height:650px){
@@ -638,6 +653,22 @@ footer{padding-right:max(var(--gutter),148px)}
  #cursor-halo.hot img{scale:1.28;filter:brightness(1.22) drop-shadow(0 0 2px #604d34)}
 }
 </style>
+<style>
+#request,.pair,#request label{display:grid;gap:16px;min-width:0}
+#request{scroll-margin-top:16px;font:16px/1.45 "Segoe UI",sans-serif;color:var(--ink)}
+#request h3{margin:6px 0 0}
+#request label{gap:7px}
+#request :is(input:not([type=checkbox]),textarea){box-sizing:border-box;min-width:0;width:100%;background:#08070580;color:var(--ink);border:1px solid #cdb48870;border-radius:9px;padding:12px;font:inherit;resize:vertical;cursor:text}
+#request :focus-visible,.request-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#request .note{font-size:15px;color:#cec9bf}
+#request .consent{display:flex;align-items:baseline;gap:10px;cursor:pointer}
+#request input[type=checkbox]{accent-color:var(--gold)}
+#request button,.request-link{justify-self:start;background:#deccab;color:#17130e;border:0;border-radius:9px;padding:15px 20px;font:600 12px/1.3 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;transition:transform .15s}
+#request button:active,.request-link:active{transform:scale(.97)}
+#request button:disabled{opacity:.7}
+#request [role=status]{color:#edcf95}
+@media(min-width:600px){#request .pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -649,20 +680,64 @@ footer{padding-right:max(var(--gutter),148px)}
  </div>
  <div class="invite-body" tabindex="0" role="region" aria-label="Membership details">
   <h2 id="membership-title">Your circle<br><em>changes everything.</em></h2>
-  <p>Ouroboros is a <strong>private, invitation-only community</strong> of entrepreneurs, investors, professionals and ambitious individuals who believe that life is <strong>better navigated together</strong>.</p>
-  <p>Membership is by invitation. <strong>Character, curiosity, integrity</strong> and the willingness to contribute are what bring people into the circle.</p>
-  <p>Membership gives you access to a <strong>trusted circle</strong> of exceptional people, diverse perspectives, exclusive opportunities and <strong>meaningful conversations</strong> that rarely happen in public.</p>
-  <h3>What awaits within the circle:</h3>
-  <ul role="list">
-   <li><span><strong>Private gatherings</strong> and thought-provoking conversations.</span></li>
-   <li><span>Exclusive <strong>business and investment opportunities</strong>.</span></li>
-   <li><span>Access to <strong>collective knowledge</strong>, experience and expertise.</span></li>
-   <li><span><strong>Confidential support</strong> through professional and personal challenges.</span></li>
-   <li><span>Meaningful introductions and <strong>strategic partnerships</strong>.</span></li>
-   <li><span>A community invested in <strong>your growth</strong>, not just your success.</span></li>
+  <p>Ouroboros is a <strong>private club</strong> for founders, investors and professionals who want a place to speak candidly about work and life.</p>
+  <p>Membership is <strong>by invitation only</strong>. We look for curiosity, discretion and a willingness to make time for others.</p>
+  <button class="request-link" type="button">Request consideration ↘</button>
+  <h3>Inside the circle</h3>
+  <ul>
+   <li><span><strong>Private gatherings</strong> where you can bring a question you rarely get to ask.</span></li>
+   <li><span>A place to examine <strong>business and investment ideas</strong> before you commit.</span></li>
+   <li><span><strong>Firsthand advice</strong> from someone who has faced a similar decision.</span></li>
+   <li><span><strong>Confidential support</strong> when work and personal life pull in different directions.</span></li>
+   <li><span><strong>Introductions</strong> to people whose skills complement yours.</span></li>
+   <li><span>People who <strong>follow up</strong> long after the conversation ends.</span></li>
   </ul>
-  <p>Whether you are building something new, navigating uncertainty or preparing for <strong>your next chapter</strong>, you will have a circle of people who understand the journey.</p>
-  <p>This is more than networking. It is about building <strong>extraordinary relationships</strong>, expanding what is possible and becoming better together.</p>
+  <form id="request" method="post" action="/api/membership">
+   <h3>Request consideration</h3>
+   <div class="note">Introduce yourself in a few lines. We’ll review your request as we prepare to open the club. A request does not guarantee an invitation.</div>
+   <div class="pair">
+    <label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
+    <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+[.].+"></label>
+    <label>City and country<input name="location" required maxlength="120"></label>
+    <label>Role or field of work<input name="work" required maxlength="150"></label>
+   </div>
+   <label>What would you like to explore with the circle?<textarea name="interest" required maxlength="600" rows="3"></textarea></label>
+   <label>What experience could you share with another member?<textarea name="offer" required maxlength="600" rows="3"></textarea></label>
+   <input hidden name="website" autocomplete="off" tabindex="-1">
+   <label class="note consent"><input type="checkbox" name="consent" value="yes" required>I agree that Ouroboros may store my details privately to review this request and contact me about membership.</label>
+   <button type="submit" disabled>Send request ↗</button>
+   <div role="status" class="note"></div>
+  </form>
+  <script>
+  (()=>{
+    const form=document.querySelector('#request'), send=form.querySelector('button'), status=form.querySelector('[role=status]');
+    document.querySelector('.request-link').onclick=()=>{
+      form.scrollIntoView({block:'start'});
+      form.elements.namedItem('name').focus({preventScroll:true});
+    };
+    send.disabled=false;
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      if(send.disabled)return;
+      for(const field of form.querySelectorAll('input[required],textarea')){
+        if(!field.value.trim()){field.focus();status.textContent='Please complete this field.';return}
+      }
+      if(location.protocol==='file:'){status.textContent='This local preview cannot send requests.';return}
+      send.disabled=true;
+      status.textContent='Sending…';
+      try{
+        const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form))),signal:AbortSignal.timeout(20000)});
+        if(!response.ok||!(await response.json()).saved)throw Error();
+        form.reset();
+        status.textContent='Thank you. We’ve received your request for consideration.';
+        send.textContent='Request received';
+      }catch{
+        status.textContent='We couldn’t confirm receipt. Your answers are still here. Please try again later.';
+        send.disabled=false;
+      }
+    };
+  })();
+  </script>
   <p class="pledge">Build. Shed. Renew. Evolve.<em>Never alone.</em></p>
  </div>
 </dialog>
@@ -732,7 +807,7 @@ footer{padding-right:max(var(--gutter),148px)}
 <p class="coda">The circle continues. So do you.</p></div></section>
 <section class="manifesto shared-circle" aria-labelledby="shared-title"><div>
 <h2 id="shared-title">The journey is personal.<br><em>The circle is shared.</em></h2>
-<p class="lead">Exceptional people become better in the company of others who challenge, support and inspire them.</p>
+<p class="lead">Some decisions are easier to make with people who know when to listen and when to challenge you.</p>
 <button type="button" class="button primary discover" aria-haspopup="dialog" aria-controls="membership">Discover the circle <span aria-hidden="true">&#8599;</span></button>
 <p class="eyebrow">Private membership &middot; Coming soon</p>
 <a href="#top" class="button">Return to the beginning ↑</a></div></section></div>
@@ -759,6 +834,14 @@ stages.forEach(([name,copy,note],i)=>{
 });
 // Preserve inline emphasis and whitespace. Hover needs no pointer or scroll handler.
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ const glintMotion=matchMedia('(prefers-reduced-motion:no-preference) and (forced-colors:none)');
+ document.addEventListener('pointerover',event=>{
+  if(event.pointerType!=='mouse'||event.buttons||!glintMotion.matches)return;
+  const word=event.target.closest('.word-light');
+  if(!word)return;
+  const bounds=word.getBoundingClientRect();
+  word.classList.toggle('from-right',event.clientX>bounds.left+bounds.width/2);
+ },{passive:true});
  document.querySelectorAll(':is(.experience-copy,.invite-body) :is(h1,h2,h3,p:not(.eyebrow),li)').forEach(block=>{
   const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);
   const nodes=[];
